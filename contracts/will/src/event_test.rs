@@ -188,15 +188,20 @@ fn duplicate_delegate_assignment_emits_single_event() {
     let contract_id = env.register(WillContract, ());
     let client = WillContractClient::new(&env, &contract_id);
 
-    let beneficiary = Address::generate(&env);
+    let child_a = Address::generate(&env);
+    let child_b = Address::generate(&env);
     let beneficiaries = vec![
         &env,
         Beneficiary {
-            address: beneficiary.clone(),
-            allocation: Allocation::Percentage(10_000),
+            address: child_a.clone(),
+            allocation: Allocation::Percentage(6_000),
+        },
+        Beneficiary {
+            address: child_b.clone(),
+            allocation: Allocation::Percentage(4_000),
         },
     ];
-    let tokens = vec![&env, (token_address, 1_000_000_i128)];
+    let tokens = vec![&env, (token_a.clone(), 1_000_000_i128), (token_b.clone(), 500_000_i128)];
 
     let will_id = client.create_will(
         &owner,
